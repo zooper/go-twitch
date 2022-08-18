@@ -1,0 +1,105 @@
+package main
+
+import (
+	"fmt"
+	"log"
+	"os"
+	"strings"
+	"github.com/nicklaw5/helix/v2"
+	"github.com/martinlindhe/notify"
+)       
+
+func main() {
+	client, err := helix.NewClient(&helix.Options{
+		ClientID:     "2b2qdusxfnuf23k6gcbmg7rhq6bvk6",
+		ClientSecret: "vxjw3pn0jfjftp5h08fkv2p7smlha5",
+	})
+	if err != nil {
+		panic(err)
+	}
+	resp, err := client.RequestAppAccessToken([]string{"user:read:email"})
+	if err != nil {
+		// handle error
+		panic(err)
+	}
+	// Set the access token on the client
+	client.SetAppAccessToken(resp.Data.AccessToken)
+	stream, err := client.GetStreams(&helix.StreamsParams{
+		UserLogins: []string{
+		"bashbunni",
+		"beginbot",
+		"burkeblack",
+		"cohhcarnage",
+		"curlhacker",
+		"Deltiasgaming",
+		"fengrush",
+		"gandork8000",
+		"HarmlessChicken",
+		"hitch",
+		"j0kerzz",
+		"jupiterbroadcasting",
+		"jfavignano",
+		"Kitboga",
+		"lara6683",
+		"LuckyGhost",
+		"Miekii",
+		"roxkstar74",
+		"rw_grim",
+		"rwxrob",
+		"sacriel",
+		"stapelberg",
+		"SypherPK",
+		"Squirrel",
+		"teej_dv",
+		"theprimeagen",
+		"trash_dev",
+		"togglebit",
+		"tsoding",
+		"Tofusenshi",
+		},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+
+ 	// Iterate over all the users online
+	var msg strings.Builder
+	for i := range stream.Data.Streams  {
+		var Title string = stream.Data.Streams[i].Title
+		var UserLogin string = stream.Data.Streams[i].UserLogin
+		var GameName string = stream.Data.Streams[i].GameName
+		var ViewerCount int = stream.Data.Streams[i].ViewerCount
+		check_user(UserLogin)
+		msg.WriteString(fmt.Sprintf("%s is streaming %s %s for %d users.\n", UserLogin, GameName, Title, ViewerCount))
+
+	}
+	//Open file and write the current online streamers to file
+	//Needs to happen after the check_user() function. Else the file will be truncated by the os.Create and
+	//the file will therefore always be empty when the comparsion starts
+    f, err := os.Create("/home/jonsson/.local/bin/twitchlist.txt")
+    if err != nil {
+        log.Fatal(err)
+    }    
+    defer f.Close()
+
+	write, err := f.WriteString(msg.String())
+	_ = write
+    if err != nil {
+        log.Fatal(err)
+	}    
+	
+}
+// Let's check if the user went online since last run
+func check_user(user string){
+	userList, err := os.ReadFile("/home/jonsson/.local/bin/twitchlist.txt")
+	if err != nil {
+		log.Fatal(err)
+	}
+	if strings.Contains(string(userList), user) {
+		//fmt.Println("User", user, " online since before. User exists in file")
+	}else{
+		var notifyMsg strings.Builder
+		notifyMsg.WriteString(fmt.Sprintf("%s just went online", user))
+		notify.Notify("Twitch list", "Twitch user online", notifyMsg.String(), "")
+	}
+}
