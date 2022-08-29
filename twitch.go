@@ -15,12 +15,12 @@ func main() {
 		ClientSecret: "vxjw3pn0jfjftp5h08fkv2p7smlha5",
 	})
 	if err != nil {
-		panic(err)
+		log.Println(err)
 	}
 	resp, err := client.RequestAppAccessToken([]string{"user:read:email"})
 	if err != nil {
 		// handle error
-		panic(err)
+		log.Println(err)
 	}
 	// Set the access token on the client
 	client.SetAppAccessToken(resp.Data.AccessToken)
@@ -28,6 +28,7 @@ func main() {
 		UserLogins: []string{
 		"bashbunni",
 		"beginbot",
+		"bethesda",
 		"burkeblack",
 		"cohhcarnage",
 		"curlhacker",
@@ -40,6 +41,7 @@ func main() {
 		"jupiterbroadcasting",
 		"jfavignano",
 		"Kitboga",
+		"KalleHallden",
 		"lara6683",
 		"LuckyGhost",
 		"Miekii",
@@ -64,14 +66,17 @@ func main() {
 
  	// Iterate over all the users online
 	var msg strings.Builder
-	for i := range stream.Data.Streams  {
-		var Title string = stream.Data.Streams[i].Title
-		var UserLogin string = stream.Data.Streams[i].UserLogin
-		var GameName string = stream.Data.Streams[i].GameName
-		var ViewerCount int = stream.Data.Streams[i].ViewerCount
-		check_user(UserLogin)
-		msg.WriteString(fmt.Sprintf("%s is streaming %s %s for %d users.\n", UserLogin, GameName, Title, ViewerCount))
-
+	if len(stream.Data.Streams) == 0 {
+		msg.WriteString(fmt.Sprint("=== Currently no live streams ==="))
+	} else {
+		for i := range stream.Data.Streams  {
+			var Title string = stream.Data.Streams[i].Title
+			var UserLogin string = stream.Data.Streams[i].UserLogin
+			var GameName string = stream.Data.Streams[i].GameName
+			var ViewerCount int = stream.Data.Streams[i].ViewerCount
+			check_user(UserLogin)
+			msg.WriteString(fmt.Sprintf("%s is streaming %s %s for %d users.\n", UserLogin, GameName, Title, ViewerCount))
+		}
 	}
 	//Open file and write the current online streamers to file
 	//Needs to happen after the check_user() function. Else the file will be truncated by the os.Create and
