@@ -27,7 +27,6 @@ func main() {
 	stream, err := client.GetStreams(&helix.StreamsParams{
 		UserLogins: []string{
 		"bashbunni",
-		"beginbot",
 		"bethesda",
 		"burkeblack",
 		"cohhcarnage",
@@ -40,24 +39,21 @@ func main() {
 		"j0kerzz",
 		"jupiterbroadcasting",
 		"jfavignano",
-		"Kitboga",
 		"KalleHallden",
-		"lara6683",
 		"LuckyGhost",
+		"lastmiles",
 		"Miekii",
 		"roxkstar74",
 		"rw_grim",
 		"rwxrob",
 		"sacriel",
 		"stapelberg",
-		"SypherPK",
 		"Squirrel",
 		"teej_dv",
 		"theprimeagen",
-		"trash_dev",
 		"togglebit",
+		"totoritko",
 		"tsoding",
-		"Tofusenshi",
 		},
 	})
 	if err != nil {
@@ -75,7 +71,7 @@ func main() {
 			var GameName string = stream.Data.Streams[i].GameName
 			var ViewerCount int = stream.Data.Streams[i].ViewerCount
 			check_user(UserLogin)
-			msg.WriteString(fmt.Sprintf("%s is streaming %s %s for %d users.\n", UserLogin, GameName, Title, ViewerCount))
+			msg.WriteString(fmt.Sprintf("%s # is streaming %s %s for %d users.\n", UserLogin, GameName, Title, ViewerCount))
 		}
 	}
 	//Open file and write the current online streamers to file
@@ -102,6 +98,7 @@ func check_user(user string){
 	}
 	if strings.Contains(string(userList), user) {
 		//fmt.Println("User", user, " online since before. User exists in file")
+		// This block is not  really needed now
 	}else{
 		var notifyMsg strings.Builder
 		notifyMsg.WriteString(fmt.Sprintf("%s just went online", user))
