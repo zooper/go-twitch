@@ -29,7 +29,7 @@ func matrix(UserLogin string, GameName string, Title string) {
 	//	}
 	// Send a message to a Matrix room
 	var message string
-	message = "User: " + UserLogin + "\nStreaming: " + GameName + "\n" + Title + "\n"
+	message = "User: " + UserLogin + "\n\nStreaming: " + GameName + "\n\n" + Title + "\n\n"
 
 	_, err = client.SendText(MatrixRoom, message)
 	if err != nil {
