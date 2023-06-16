@@ -11,9 +11,13 @@ import (
 )
 
 func main() {
+
+	ClientID := os.Getenv("twitchClientID")
+	ClientSecret := os.Getenv("twitchClientSecret")
+
 	client, err := helix.NewClient(&helix.Options{
-		ClientID:     "2b2qdusxfnuf23k6gcbmg7rhq6bvk6",
-		ClientSecret: "vxjw3pn0jfjftp5h08fkv2p7smlha5",
+		ClientID:     ClientID,
+		ClientSecret: ClientSecret,
 	})
 	if err != nil {
 		log.Println(err)
