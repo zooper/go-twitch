@@ -19,7 +19,6 @@ func matrix(UserLogin string, GameName string, Title string) {
 		fmt.Println("Error creating client:", err)
 		return
 	}
-
 	// Need to join room to be able to send message, doh
 	//	_, err = client.JoinRoom(MatrixRoom, "", nil)
 	//	if err != nil {

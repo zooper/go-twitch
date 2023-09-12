@@ -6,7 +6,6 @@ import (
 	"os"
 	"strings"
 
-	//"github.com/martinlindhe/notify"
 	"github.com/nicklaw5/helix/v2"
 )
 
@@ -36,6 +35,7 @@ func main() {
 			"KalleHallden",
 			"LuckyGhost",
 			"Miekii",
+			"Melkey",
 			"Squirrel",
 			"bashbunni",
 			"bethesda",
@@ -50,7 +50,6 @@ func main() {
 			"hitch",
 			"j0kerzz",
 			"jfavignano",
-			"jupiterbroadcasting",
 			"lastmiles",
 			"roxkstar74",
 			"rw_grim",
@@ -112,6 +111,5 @@ func check_user(UserLogin string, GameName string, Title string) {
 		var notifyMsg strings.Builder
 		matrix(UserLogin, GameName, Title)
 		notifyMsg.WriteString(fmt.Sprintf("%s just went online", UserLogin))
-		//notify.Notify("Twitch list", "Twitch user online", notifyMsg.String(), "")
 	}
 }
