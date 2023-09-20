@@ -33,6 +33,9 @@ func main() {
 
 	file, err := os.Open("users.txt")
 	defer file.Close()
+	if err != nil {
+		log.Fatal(err)
+	}
 
 	var userLogins []string
 	scanner := bufio.NewScanner(file)
