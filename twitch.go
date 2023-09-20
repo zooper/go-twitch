@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
 	"log"
 	"os"
@@ -28,40 +29,20 @@ func main() {
 	}
 	// Set the access token on the client
 	client.SetAppAccessToken(resp.Data.AccessToken)
+	// Read the users from file
+
+	file, err := os.Open("users.txt")
+	defer file.Close()
+
+	var userLogins []string
+	scanner := bufio.NewScanner(file)
+
+	for scanner.Scan() {
+		userLogins = append(userLogins, scanner.Text())
+	}
+	// Use the userLogins slice in the GetStreams function
 	stream, err := client.GetStreams(&helix.StreamsParams{
-		UserLogins: []string{
-			"Deltiasgaming",
-			"HarmlessChicken",
-			"KalleHallden",
-			"LuckyGhost",
-			"Miekii",
-			"Melkey",
-			"Squirrel",
-			"bashbunni",
-			"bethesda",
-			"burkeblack",
-			"c3rb3ru5d3d53c",
-			"christitustech",
-			"cmgriffing",
-			"cohhcarnage",
-			"curlhacker",
-			"fengrush",
-			"gandork8000",
-			"hitch",
-			"j0kerzz",
-			"jfavignano",
-			"lastmiles",
-			"roxkstar74",
-			"rw_grim",
-			"rwxrob",
-			"sacriel",
-			"stapelberg",
-			"teej_dv",
-			"theprimeagen",
-			"togglebit",
-			"totoritko",
-			"tsoding",
-		},
+		UserLogins: userLogins,
 	})
 	if err != nil {
 		log.Fatal(err)
