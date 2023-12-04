@@ -93,7 +93,7 @@ func check_user(UserLogin string, GameName string, Title string) {
 		// This block is not  really needed now
 	} else {
 		var notifyMsg strings.Builder
-		matrix(UserLogin, GameName, Title)
+		// matrix(UserLogin, GameName, Title)
 		notifyMsg.WriteString(fmt.Sprintf("%s just went online", UserLogin))
 	}
 }
