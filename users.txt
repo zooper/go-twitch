@@ -1,10 +1,14 @@
 Deltiasgaming
 HarmlessChicken
 Kitboga
+Lana_Lux
 LuckyGhost
+Melkey
 Miekii
+PirateSoftware
 Squirrel
 SypherPK
+TechnoTim
 Tofusenshi
 bashbunni
 burkeblack
@@ -25,4 +29,5 @@ theprimeagen
 togglebit
 trash_dev
 tsoding
-Melkey
+zackrawrr
+show_me_ur_noobs
