@@ -68,7 +68,7 @@ func main() {
 	//Open file and write the current online streamers to file
 	//Needs to happen after the check_user() function. Else the file will be truncated by the os.Create and
 	//the file will therefore always be empty when the comparsion starts
-	f, err := os.Create("/home/jonsson/.local/bin/twitchlist.txt")
+	f, err := os.Create("/Users/jonsson/.local/bin/twitchlist.txt")
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -84,7 +84,7 @@ func main() {
 
 // Let's check if the user went online since last run
 func check_user(UserLogin string, GameName string, Title string) {
-	userList, err := os.ReadFile("/home/jonsson/.local/bin/twitchlist.txt")
+	userList, err := os.ReadFile("/Users/jonsson/.local/bin/twitchlist.txt")
 	if err != nil {
 		log.Fatal(err)
 	}
